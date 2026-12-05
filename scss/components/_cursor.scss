@@ -1,0 +1,11 @@
+body {
+  cursor: url('../images/cursor.png') 3 3, auto;
+}
+
+a,
+button,
+.swiper-button-prev,
+.swiper-button-next,
+.swiper-pagination-bullet {
+  cursor: url('../images/cursor-pointer.png') 3 3, pointer;
+}

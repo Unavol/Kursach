@@ -1,0 +1,57 @@
+.sparkles {
+  position: fixed;
+  top: 0;
+  width: 70px;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+  contain: strict;
+
+  &_left {
+    left: 0;
+  }
+
+  &_right {
+    right: 0;
+  }
+
+  span {
+    position: absolute;
+    top: 0;
+    color: #cc9596;
+    animation: fly linear infinite;
+  }
+}
+
+
+@keyframes fly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100vh, 0) rotate(0deg);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: translate3d(10px, 47.5vh, 0) rotate(180deg);
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -5vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkles {
+    display: none;
+  }
+}

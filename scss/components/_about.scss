@@ -1,0 +1,46 @@
+.about {
+  @include flex(row, space-between, center);
+  flex-wrap: wrap;
+  gap: 57px 0;
+  padding: 57px 110px 90px;
+  background: url("../images/about-bg.webp") center / cover no-repeat;
+
+  &__photo {
+    border-radius: 8px;
+    object-fit: cover;
+
+    &--first {
+      width: 252px;
+      height: 288px;
+      object-position: right center;
+    }
+
+    &--second {
+      width: 299px;
+      height: 399px;
+    }
+
+    &--third {
+      width: 252px;
+      height: 315px;
+    }
+  }
+
+  &__card {
+    width: 694px;
+    padding: 20px;
+    border-radius: 30px;
+    background-color: $color-accent;
+    font-size: 24px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: $color-title;
+  }
+
+  &__title {
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+  }
+}

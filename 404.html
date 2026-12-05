@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — страница не найдена | Claw Culture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/error.css">
+</head>
+  <body>
+
+    <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+    <main class="error" id="error">
+
+      <div class="error__code error__item" style="--i:1" id="error-code" role="img" aria-label="Ошибка 404">
+        <span class="error__digit" aria-hidden="true">4</span>
+
+        <span class="error__zero" id="error-zero" aria-hidden="true">
+          <i class="error__twinkle error__twinkle--a"></i>
+          <i class="error__twinkle error__twinkle--b"></i>
+        </span>
+
+        <span class="error__digit" style="--k:-1" aria-hidden="true">4</span>
+
+      </div>
+
+      <h1 class="error__title error__item" style="--i:2">Эту страницу<br>мы не нашли</h1>
+
+      <p class="error__text error__item" style="--i:3">
+        Похоже, мастер что-то подпилил слишком сильно.<br>
+        Но на главной всё на месте — и маникюр тоже.
+      </p>
+
+      <p class="error__path" id="error-path" hidden></p>
+
+      <div class="error__actions error__item" style="--i:4">
+        <a class="error__home" id="error-home" href="index.html">Вернуться на главную</a>
+        <button class="error__stay" id="error-stay" type="button">Остаться здесь</button>
+      </div>
+
+      <p class="error__timer error__item" style="--i:5" id="error-timer" aria-live="polite"></p>
+
+    </main>
+
+    <script src="js/error.js"></script>
+    
+  </body>
+</html>

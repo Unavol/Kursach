@@ -1,0 +1,63 @@
+.reviews {
+  @include flex(row, space-between, flex-start);
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 67px 0;
+  height: 878px;
+  padding: 60px 110px 0;
+  background: $color-page url("../images/bg.webp") center / cover no-repeat;
+
+  &__title {
+    width: 100%;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 36px;
+    font-weight: 500;
+    color: $color-title;
+  }
+
+  &__col {
+    @include flex(column, space-between, stretch);
+    gap: 10px;
+    width: 340px;
+    min-height: 570px;
+  }
+}
+
+.review {
+  @include flex(row, flex-start, center);
+  flex-wrap: wrap;
+  padding: 20px;
+  border: 1px solid $color-title;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: $color-title;
+  @include gradient($color-white, $color-accent, 195%);
+
+  img {
+    width: 31px;
+    height: 25px;
+    padding: 0 2.5px;
+  }
+
+  img:nth-child(n + 3) {
+    margin-left: 16.4px;
+  }
+
+  img:first-child {
+    width: 63px;
+    height: 63px;
+    margin-right: auto;
+    padding: 0;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__name {
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+}

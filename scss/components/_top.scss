@@ -1,0 +1,33 @@
+.top {
+  &__inner {
+    @include flex(row, space-between, center);
+    padding: 20px 69px 20px 0;
+    background-color: $color-page;
+  }
+
+  &__logo img {
+    width: 327px;
+    height: 81px;
+  }
+
+  &__contacts {
+    @include flex(column, flex-start, flex-start);
+    width: 245px;
+    white-space: nowrap;
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  &__phone {
+    color: $color-title;
+  }
+
+  &__callback {
+    color: $color-muted;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $color-title;
+    }
+  }
+}

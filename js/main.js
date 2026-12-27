@@ -30,21 +30,32 @@ sparklesQuery.addEventListener('change', buildSparkles);
   if (!root) return;
 
   const track = root.querySelector('.swiper-wrapper');
-  const slides = Array.from(root.querySelectorAll('.swiper-slide'));
+  const pairs = Array.from(root.querySelectorAll('.swiper-slide'));
+  const columns = Array.from(root.querySelectorAll('.materials__col'));
+  // На узких экранах
+  const mobileQuery = window.matchMedia('(max-width: 480px)');
+  let slides = [];
+  let dots = [];
   const prev = document.querySelector('.swiper-button-prev');
   const next = document.querySelector('.swiper-button-next');
   const dotsBox = document.querySelector('.materials__dots');
   let index = 0;
 
-  const dots = slides.map(function (_, i) {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'swiper-pagination-bullet';
-    dot.setAttribute('aria-label', 'Слайд ' + (i + 1));
-    dot.addEventListener('click', function () { go(i); });
-    dotsBox.appendChild(dot);
-    return dot;
-  });
+  function build() {
+    pairs.concat(columns).forEach(function (el) { el.inert = false; });
+    slides = mobileQuery.matches ? columns : pairs;
+    dotsBox.textContent = '';
+    dots = slides.map(function (_, i) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'swiper-pagination-bullet';
+      dot.setAttribute('aria-label', 'Слайд ' + (i + 1));
+      dot.addEventListener('click', function () { go(i); });
+      dotsBox.appendChild(dot);
+      return dot;
+    });
+    go(0);
+  }
 
   function go(i) {
     index = (i + slides.length) % slides.length;
@@ -82,5 +93,6 @@ sparklesQuery.addEventListener('change', buildSparkles);
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(index + (dx < 0 ? 1 : -1));
   });
 
-  go(0);
+  mobileQuery.addEventListener('change', build);
+  build();
 })();

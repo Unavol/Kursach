@@ -1025,3 +1025,13 @@ button,
     white-space: normal;
   }
 }
+@media (max-width: 480px) {
+  .materials__slide {
+    display: contents;
+  }
+
+  .materials__col--polish,
+.materials__col--tools {
+    flex: 0 0 100%;
+  }
+}
